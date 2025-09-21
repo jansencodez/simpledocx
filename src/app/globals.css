@@ -1,26 +1,158 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "prismjs/themes/prism-tomorrow.css";
+
+@theme inline {
+  /* Light theme colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+  --color-text-primary: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-border-primary: #d1d5db;
+  --color-border-secondary: #e5e7eb;
+  --color-border-tertiary: #f3f4f6;
+
+  /* Dark theme colors */
+  --color-bg-primary-dark: #1f2937;
+  --color-bg-secondary-dark: #374151;
+  --color-bg-tertiary-dark: #4b5563;
+  --color-text-primary-dark: #f9fafb;
+  --color-text-secondary-dark: #d1d5db;
+  --color-text-muted-dark: #9ca3af;
+  --color-border-primary-dark: #4b5563;
+  --color-border-secondary-dark: #6b7280;
+  --color-border-tertiary-dark: #374151;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Ensure Prism.js syntax highlighting is visible */
+pre[class*="language-"] {
+  background: #2d3748 !important;
+  color: #e2e8f0 !important;
+  font-size: 0.875rem !important; /* 14px */
+  line-height: 1.5 !important;
+}
+
+code[class*="language-"] {
+  background: #2d3748 !important;
+  color: #e2e8f0 !important;
+  font-size: 0.875rem !important; /* 14px */
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace !important;
+}
+
+/* Dark mode component styles */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: var(--color-bg-secondary-dark) !important;
+  color: var(--color-text-primary-dark) !important;
+  border-color: var(--color-border-primary-dark) !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  background-color: var(--color-bg-primary-dark) !important;
+  border-color: var(--color-border-secondary-dark) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--color-text-muted-dark) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: var(--color-bg-secondary-dark) !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: var(--color-bg-tertiary-dark) !important;
+}
+
+.dark .text-gray-600 {
+  color: var(--color-text-secondary-dark) !important;
+}
+
+.dark .text-gray-700 {
+  color: var(--color-text-primary-dark) !important;
+}
+
+.dark .text-gray-500 {
+  color: var(--color-text-muted-dark) !important;
+}
+
+.dark .border-gray-200 {
+  border-color: var(--color-border-primary-dark) !important;
+}
+
+.dark .border-gray-300 {
+  border-color: var(--color-border-secondary-dark) !important;
+}
+
+/* Dark mode for specific components */
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.dark .text-blue-900 {
+  color: #93c5fd !important;
+}
+
+.dark .text-blue-800 {
+  color: #bfdbfe !important;
+}
+
+/* Syntax highlighting colors */
+.token.keyword {
+  color: #c792ea !important;
+}
+
+.token.function {
+  color: #82aaff !important;
+}
+
+.token.string {
+  color: #c3e88d !important;
+}
+
+.token.number {
+  color: #f78c6c !important;
+}
+
+.token.comment {
+  color: #676e95 !important;
+  font-style: italic;
+}
+
+.token.operator {
+  color: #89ddff !important;
+}
+
+.token.punctuation {
+  color: #89ddff !important;
 }
